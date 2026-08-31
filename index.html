@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocal → Melody MIDI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">VOCAL → MIDI</p>
+        <h1>Melody Extractor</h1>
+        <p class="sub">Masukkan vocal, deteksi nada, lalu export ke MIDI atau PNG piano roll.</p>
+      </div>
+      <span class="badge">BETA</span>
+    </header>
+
+    <section class="card upload-card">
+      <label class="dropzone" id="dropzone">
+        <input id="audioFile" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm">
+        <div class="upload-icon">♫</div>
+        <strong>Pilih file vocal</strong>
+        <span>WAV paling disarankan • MP3 juga bisa</span>
+      </label>
+
+      <div class="file-info" id="fileInfo" hidden>
+        <div>
+          <strong id="fileName">-</strong>
+          <span id="fileMeta">-</span>
+        </div>
+        <button class="ghost" id="clearBtn">Hapus</button>
+      </div>
+
+      <audio id="audioPlayer" controls hidden></audio>
+    </section>
+
+    <section class="card controls">
+      <div class="control">
+        <label for="bpm">BPM</label>
+        <input id="bpm" type="number" min="40" max="240" value="120">
+      </div>
+      <div class="control">
+        <label for="quantize">Quantize</label>
+        <select id="quantize">
+          <option value="0.25">1/16</option>
+          <option value="0.5" selected>1/8</option>
+          <option value="1">1/4</option>
+          <option value="2">1/2</option>
+          <option value="4">1 bar</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="minNote">Nada minimum</label>
+        <select id="minNote">
+          <option value="36">C2</option>
+          <option value="48" selected>C3</option>
+          <option value="60">C4</option>
+          <option value="72">C5</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="maxNote">Nada maksimum</label>
+        <select id="maxNote">
+          <option value="72">C5</option>
+          <option value="84" selected>C6</option>
+          <option value="96">C7</option>
+        </select>
+      </div>
+    </section>
+
+    <button id="analyzeBtn" class="primary" disabled>
+      <span>✦</span> Analisis Melody
+    </button>
+
+    <section class="card status-card">
+      <div class="status-head">
+        <strong>Status</strong>
+        <span id="statusText">Belum ada file.</span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p class="hint">Tips: vocal solo/monophonic tanpa musik latar biasanya menghasilkan deteksi yang lebih bersih.</p>
+    </section>
+
+    <section class="card piano-card">
+      <div class="section-head">
+        <div>
+          <strong>Piano Roll</strong>
+          <span id="noteCount">0 nada</span>
+        </div>
+        <button id="downloadPng" class="ghost" disabled>PNG</button>
+      </div>
+      <canvas id="pianoCanvas" width="1200" height="520"></canvas>
+    </section>
+
+    <section class="card result-card">
+      <div class="section-head">
+        <div>
+          <strong>Hasil</strong>
+          <span id="resultText">Belum dianalisis</span>
+        </div>
+      </div>
+      <div class="result-grid">
+        <button id="downloadMidi" class="result-btn" disabled>
+          <span>🎹</span>
+          <b>Download MIDI</b>
+          <small>FL Studio PC / Mobile</small>
+        </button>
+        <button id="playMelody" class="result-btn" disabled>
+          <span>▶</span>
+          <b>Preview Melody</b>
+          <small>Dengarkan hasil deteksi</small>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <span>Vocal Melody Extractor • Browser-based</span>
+      <span>Hasil deteksi perlu dicek ulang untuk hasil produksi.</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
